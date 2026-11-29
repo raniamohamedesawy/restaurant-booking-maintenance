@@ -101,15 +101,11 @@ flowchart LR
 ## 5. Known baseline issues (recorded, **not fixed in MS1**; full log + triage in MS2, fixes in MS3+)
 See `MAINTENANCE_LOG.md`. Summary of baseline facts: broken `test_form_missing_required_fields`; naive-datetime test; Docker `collectstatic`/`staticfiles` gap; `number_of_guests` 0/large + no capacity; no double-booking protection; `table` OneToOne + never assigned; no max booking date; **cancel via GET (no CSRF)**; edit cancelled→pending + cancelled actions still shown; `print()` debug in `about_us`; `contact_us` no-op + no form; `/book-now/`; dead `menus` view; no `LICENSE`; empty DB (0 tables/0 menu/0 restaurant-info/0 website-images); `DATABASE_URL`+sqlite `sslmode` pitfall. **Existing features preserved; nothing broken.**
 
-## 6. Team role allocation + contribution plan (template; names TBD)
-Suggested (guide §roles; every member: regular commits, identifiable contribution, peer review, summary):
-| Member | Role |
-|---|---|
-| Member 1 | Corrective maintenance + bug reproduction/fixes + tests |
-| Member 2 | Adaptive + perfective maintenance + UI/responsive + measurements |
-| Member 3 | Waiting-list domain + table/booking model + capacity analysis (MS5 prep) + impact analysis |
-| Member 4 | Testing + documentation + maintenance log + screenshots + Git hygiene + report |
-*Cross-cutting:* commits `[M<n>][DEF-xx] …`; separate **setup** commits from **fix** commits; branch per milestone; tag per submission. (This MS1 commit is documentation-only and **not** applied to any member; AI-assisted — see commit message.)
+## 6. Team role allocation + contribution plan — **solo contributor**
+**No team.** Single contributor **Rania Mohamed Esawy** (`@raniamohamedesawy`, repo owner; repo Git identity `Rania Mohamed Esawy <raniamohamedesawy@gmail.com>`), carrying **all roles**: corrective maintenance + bug reproduction/fixes + tests; adaptive + perfective maintenance + UI/responsive + measurements; waiting-list domain + table/booking model + capacity analysis (MS5 prep) + impact analysis; testing + documentation + maintenance log + screenshots + Git hygiene + report. **Contribution plan (solo):** regular attributable commits; `[M<n>][DEF-xx] …`; separate **setup** vs **fix** commits; branch per milestone; tag per submission; honest per-milestone summary.
+**AI-assisted:** documentation/commits are generated with an AI coding agent **under maintainer direction**; the maintainer remains the sole **contributor/author of record**; nothing is claimed as done without verification (see commit message + evidence).
+**Note vs guide:** the student guide describes a **group of 4 with all four identifiable contributions**; working **solo** cannot independently satisfy that requirement — user to confirm any solo waiver with the instructor. (User has **confirmed with the professor** that the system is **restaurant booking**, not course registration, and that the mapping is accepted — §1/§2.)
+*(This MS1 commit is documentation-only; see `MAINTENANCE_LOG.md` owner field.)*
 
 ## 7. Git / submission hygiene (MS1)
 - Baseline preserved: `7f36414`, tag `v0-baseline`, **not rewritten/re-tagged**; Docker commit `5c8b338`; separate setup vs feature commits; **`staticfiles/`, `db.sqlite3`, `media`, venv gitignored**; no secrets committed. Pushed `master`. 
@@ -123,9 +119,11 @@ Suggested (guide §roles; every member: regular commits, identifiable contributi
 - [x] feature inventory + architecture/data-flow diagram
 - [x] modules + DB entities + dependencies
 - [x] Git baseline `v0-baseline` + Docker + pushed; nothing broken
-- [x] role allocation + contribution plan template
+- [x] role allocation + contribution plan — **solo contributor (Rania Mohamed Esawy)**; note guide says group of 4
 - [x] 2–4-page-equivalent overview (this document) + setup + evidence index
 - [ ] add chosen **screenshots** (incl. responsive) into `evidence/screenshots/`
-- [ ] fill **team member names + individual contributions**
-- [ ] confirm **restaurant-not-course-registration** mapping + **original-author license intent** with instructor/author
+- [x] contributor identified — **solo (Rania Mohamed Esawy)**; no team; individual contribution = sole contributor (+AI-assisted)
+- [x] confirm **restaurant-not-course-registration** mapping with instructor — **confirmed with professor**
+- [ ] **original-author license intent** with original author — no license declared (verified); intent to redistribute **not** separately confirmed
+- [ ] confirm **solo vs group-of-4** requirement with instructor
 - [ ] (optional) fix baseline reproducible setup issue `DEF-13` (Docker `collectstatic`) — *scheduled MS3, not done in MS1*
