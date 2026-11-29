@@ -1,0 +1,23 @@
+Creating test database for alias 'default'...
+Found 1 test(s).
+System check identified no issues (0 silenced).
+C:\Projects\restaurant_booking-main\restaurant_booking-main\.venv\Lib\site-packages\django\db\models\fields\__init__.py:1595: RuntimeWarning: DateTimeField Booking.booking_datetime received a naive datetime (2030-01-01 19:00:00) while time zone support is active.
+  warnings.warn(
+F
+======================================================================
+FAIL: test_cancel_booking_get_does_not_cancel (bookings.tests.test_views.TestViews.test_cancel_booking_get_does_not_cancel)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Projects\restaurant_booking-main\restaurant_booking-main\bookings\tests\test_views.py", line 38, in test_cancel_booking_get_does_not_cancel
+    self.assertEqual(self.booking.status, 'pending')   # GET has NO side effect
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'cancelled' != 'pending'
+- cancelled
++ pending
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.377s
+
+FAILED (failures=1)
+Destroying test database for alias 'default'...

@@ -49,10 +49,14 @@ def update_booking(request, pk):
 
 @login_required
 def cancel_booking(request, pk):
+    # DEF-03 (M3): cancellation is a state-changing action -> require POST + CSRF.
+    # GET no longer cancels; it only renders a confirmation page. Own-bookings only.
     booking = get_object_or_404(Booking, pk=pk, user=request.user)
-    booking.status = 'cancelled'
-    booking.save()
-    return redirect('profile')
+    if request.method == 'POST':
+        booking.status = 'cancelled'
+        booking.save()
+        return redirect('profile')
+    return render(request, 'bookings/booking_cancel_confirm.html', {'booking': booking})
 
 
 @login_required
