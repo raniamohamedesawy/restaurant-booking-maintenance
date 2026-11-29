@@ -1,0 +1,10 @@
+--- DEF-02 number_of_guests ---
+VALID   guests=2 (control) | errors= {}
+VALID   guests=0 | errors= {}
+VALID   guests=9999 | errors= {}
+INVALID guests=-1 | errors= {'number_of_guests': ['Ensure this value is greater than or equal to 0.']}
+--- DEF-04 no upper bound on date ---
+VALID   date=2099-01-01 | errors= {}
+INVALID date=2020-01-01 (past) | errors= {'booking_date': ['Booking must be in the future.']}
+--- past-time + booking_time choices ---
+INVALID today early time (not in choices) | errors= {'booking_time': ['Select a valid choice. 00:30 is not one of the available choices.']}
