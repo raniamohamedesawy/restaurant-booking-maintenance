@@ -1,5 +1,6 @@
 from django.test import TestCase
 from django.contrib.auth.models import User
+from django.utils import timezone
 from bookings.models import Table
 from website.forms import BookingForm
 
@@ -20,3 +21,15 @@ class TestBookingForm(TestCase):
         self.assertIn('booking_time', form.errors)
         self.assertNotIn('user', form.errors)
         self.assertNotIn('booking_datetime', form.errors)
+
+    def test_form_rejects_zero_guests(self):
+        # DEF-02 (M3): number_of_guests must be >= 1 (was accepting 0).
+        fut = (timezone.localdate() + timezone.timedelta(days=7)).isoformat()
+        form = BookingForm(data={
+            'booking_date': fut,
+            'booking_time': '12:00',
+            'number_of_guests': 0,
+            'special_requests': '',
+        })
+        self.assertFalse(form.is_valid())
+        self.assertIn('number_of_guests', form.errors)

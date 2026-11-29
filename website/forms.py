@@ -37,6 +37,13 @@ class BookingForm(forms.ModelForm):
 
         super().__init__(*args, **kwargs)
 
+    def clean_number_of_guests(self):
+        # DEF-02 (M3): number_of_guests must be >= 1 (PositiveIntegerField allows 0).
+        value = self.cleaned_data.get('number_of_guests')
+        if value is not None and value < 1:
+            raise forms.ValidationError("Number of guests must be at least 1.")
+        return value
+
     def clean(self):
         cleaned_data = super().clean()
         booking_date = cleaned_data.get('booking_date')
