@@ -1,6 +1,6 @@
 # DEF-01 — Broken test `test_form_missing_required_fields` (M3 Corrective)
 
-- **Category:** corrective (test defect) · **Severity:** medium · **Owner:** Rania Mohamed Esawy · **Status:** fixed / verified · **Commit:** `[M3][DEF-01]`
+- **Category:** corrective (test defect) · **Severity:** high · **Owner:** Rania Mohamed Esawy · **Status:** fixed / verified · **Commit:** `[M3][DEF-01]`
 - **MS2 link:** triaged in `MAINTENANCE_LOG.md`; verified `manage.py test` red.
 
 ## Pre-existing defect (reproduce)
