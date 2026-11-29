@@ -1,0 +1,11 @@
+﻿200  /
+200  /menus/
+200  /about-us/
+200  /book-now/
+200  /accounts/login/
+200  /accounts/signup/
+302  /admin/
+302  /profile/
+302  /bookings/list/
+302  /bookings/create/
+404  /nonexistent-page

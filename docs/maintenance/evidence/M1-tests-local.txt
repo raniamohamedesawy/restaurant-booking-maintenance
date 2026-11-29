@@ -1,0 +1,19 @@
+Creating test database for alias 'default'...
+Found 13 test(s).
+System check identified no issues (0 silenced).
+FC:\Projects\restaurant_booking-main\restaurant_booking-main\.venv\Lib\site-packages\django\db\models\fields\__init__.py:1595: RuntimeWarning: DateTimeField Booking.booking_datetime received a naive datetime (2030-01-01 19:00:00) while time zone support is active.
+  warnings.warn(
+............
+======================================================================
+FAIL: test_form_missing_required_fields (bookings.tests.test_forms.TestBookingForm.test_form_missing_required_fields)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Projects\restaurant_booking-main\restaurant_booking-main\bookings\tests\test_forms.py", line 14, in test_form_missing_required_fields
+    self.assertIn('user', form.errors)
+AssertionError: 'user' not found in {'number_of_guests': ['This field is required.'], 'booking_date': ['This field is required.'], 'booking_time': ['This field is required.']}
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.912s
+
+FAILED (failures=1)
+Destroying test database for alias 'default'...
