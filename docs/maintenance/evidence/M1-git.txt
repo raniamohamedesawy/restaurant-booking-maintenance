@@ -1,0 +1,8 @@
+﻿commit: 5c8b3389b9d5f0f782c736ed5e28fbd052766023
+short: 5c8b338
+branch: m1-baseline
+v0-baseline-points-to: 7f36414eebb46180fc2410e3bceb45453f6420d6
+baseline-commit-original: 7f36414
+v0-baseline
+origin	https://raniamohamedesawy@github.com/raniamohamedesawy/restaurant-booking-maintenance.git (fetch)
+origin	https://raniamohamedesawy@github.com/raniamohamedesawy/restaurant-booking-maintenance.git (push)
