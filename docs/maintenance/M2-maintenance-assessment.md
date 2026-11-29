@@ -29,7 +29,7 @@ Turn the MS1 baseline into a **real, evidence-backed problem inventory**: inspec
 **Honest limits:** model can't view images (OCR used); DEF-03/05 confirmed by **code + screenshots**, not by a full live CSRF attack; DEF-13 confirmed by **screenshots + code**, repro command documented, not re-run against Docker in this session; `print()`/dead view/etc. read in code. **Nothing claimed fixed.**
 
 ## Inventory summary
-See **`MAINTENANCE_LOG.md`** (canonical). Counts: **17 maintenance requests** (`DEF-01…DEF-15`, `DEF-16` waiting-list, `DEF-13/14`, etc.). **≥3 genuine corrective** + **adaptive** + **perfective** + **preventive** + **waiting-list request** all present. Non-defects noted (booking-time choices; `must-be-in-future`; `Prevent past booking`; `404`/`access control` positive; `login_required`; `CSRF` on POST; `Prevent duplicate`... where actually true). **Known baseline defects are recorded, not fixed in MS2.**
+See **`MAINTENANCE_LOG.md`** (canonical). Counts: **16 maintenance requests** (`DEF-01…DEF-15` + `DEF-16` waiting-list). **≥3 genuine corrective** + **adaptive** + **perfective** + **preventive** + **waiting-list request** all present. Non-defects noted (booking-time choices; `must-be-in-future`; `Prevent past booking`; `404`/`access control` positive; `login_required`; `CSRF` on POST; `Prevent duplicate`... where actually true). **Known baseline defects are recorded, not fixed in MS2.**
 
 ## Outputs (this milestone)
 - `MAINTENANCE_LOG.md` — triaged log (**≥6; incl. waiting-list DEF-16**). 
