@@ -1,0 +1,17 @@
+Creating test database for alias 'default'...
+Found 1 test(s).
+System check identified no issues (0 silenced).
+F
+======================================================================
+FAIL: test_form_rejects_zero_guests (bookings.tests.test_forms.TestBookingForm.test_form_rejects_zero_guests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Projects\restaurant_booking-main\restaurant_booking-main\bookings\tests\test_forms.py", line 34, in test_form_rejects_zero_guests
+    self.assertFalse(form.is_valid())
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 1 test in 0.163s
+
+FAILED (failures=1)
+Destroying test database for alias 'default'...
