@@ -1,83 +1,78 @@
 {% extends 'base.html' %} {% block content %}
+{# M4 perfective (home UI): hero fallback + contrast + responsive + no empty card-text; no schema change. #}
 <section
-  class="hero text-light text-center d-flex align-items-center justify-content-center"
-  style="background-image: url('{{ hero_image.image_url }}'); background-size: cover; background-position: center; height: 60vh;"
+  class="hero text-light text-center d-flex align-items-center justify-content-center{% if hero_image and hero_image.image_url %} hero--has-image{% endif %}"
 >
-  <div
-    class="overlay"
-    style="
-      background-color: rgba(0, 0, 0, 0.5);
-      width: 100%;
-      height: 100%;
-      position: absolute;
-      top: 0;
-      left: 0;
-    "
-  ></div>
+  {% if hero_image and hero_image.image_url %}
+  <div class="hero-bg" style="background-image: url('{{ hero_image.image_url }}');" aria-hidden="true"></div>
+  {% endif %}
+  <div class="overlay" aria-hidden="true"></div>
   <div class="hero-content position-relative">
-    <h1>Welcome to Our Restaurant</h1>
-    <p>Discover our delicious menu and cozy atmosphere.</p>
-    <a href="{% url 'create_booking' %}" class="btn btn-accent mt-4">
-      Book Now
-    </a>
-    <a href="{% url 'menu_list' %}" class="btn btn-accent mt-4"
-      >Explore Our Menus</a
-    >
+    <div class="container">
+      <h1>Welcome to Our Restaurant</h1>
+      <p class="lead mb-0">Discover our delicious menu and cozy atmosphere.</p>
+      <div class="hero-actions mt-4 d-flex flex-wrap justify-content-center gap-2">
+        <a href="{% url 'create_booking' %}" class="btn btn-accent">Book Now</a>
+        <a href="{% url 'menu_list' %}" class="btn btn-accent">Explore Our Menus</a>
+      </div>
+    </div>
   </div>
 </section>
 
 <section class="featured-dishes container my-5">
   <h2 class="text-center">Featured Dishes</h2>
-  <div class="row">
+  {% if featured_dishes %}
+  <div class="row g-3">
     {% for dish in featured_dishes %}
-    <div class="col-md-4 mb-4">
+    <div class="col-12 col-sm-6 col-md-4 mb-4">
       <div class="card h-100">
+        {% if dish.image_url %}
         <img
           src="{{ dish.image_url }}"
           class="card-img-top"
           alt="{{ dish.name }}"
+          loading="lazy"
         />
+        {% endif %}
         <div class="card-body">
-          <h3 class="card-title">{{ dish.name }}</h3>
-          <p class="card-text">{{ dish.description }}</p>
+          <h3 class="card-title h5">{{ dish.name }}</h3>
         </div>
       </div>
     </div>
     {% endfor %}
   </div>
+  {% else %}
+  <div class="text-center py-5 empty-state">
+    <h3 class="mb-3">Featured dishes coming soon</h3>
+    <p class="mb-4">Explore our full menu while we update this section.</p>
+    <a href="{% url 'menu_list' %}" class="btn btn-accent">Explore Our Menus</a>
+  </div>
+  {% endif %}
 </section>
 
 <section
-  class="testimonials text-light text-center d-flex align-items-center"
-  style="background-image: url('{{ testimonial_background.image_url }}'); background-size: cover; background-position: center; height: 40vh;"
+  class="testimonials text-light text-center d-flex align-items-center{% if testimonial_background and testimonial_background.image_url %} testimonials--has-image{% endif %}"
 >
-  <div
-    class="overlay"
-    style="
-      background-color: rgba(0, 0, 0, 0.5);
-      width: 100%;
-      height: 100%;
-      position: absolute;
-      top: 0;
-      left: 0;
-    "
-  ></div>
+  {% if testimonial_background and testimonial_background.image_url %}
+  <div class="hero-bg" style="background-image: url('{{ testimonial_background.image_url }}');" aria-hidden="true"></div>
+  {% endif %}
+  <div class="overlay" aria-hidden="true"></div>
   <div class="container position-relative">
     <h2>What Our Customers Say</h2>
-    <div class="row">
-      <div class="col-md-4">
+    <div class="row g-3 justify-content-center">
+      <div class="col-12 col-sm-6 col-md-4">
         <div class="testimonial">
           <p>"The best dining experience I've ever had!"</p>
           <p>- Emily</p>
         </div>
       </div>
-      <div class="col-md-4">
+      <div class="col-12 col-sm-6 col-md-4">
         <div class="testimonial">
           <p>"Incredible food and top-notch service."</p>
           <p>- Sarah</p>
         </div>
       </div>
-      <div class="col-md-4">
+      <div class="col-12 col-sm-6 col-md-4">
         <div class="testimonial">
           <p>"A delightful place to enjoy with family."</p>
           <p>- Jessica</p>
