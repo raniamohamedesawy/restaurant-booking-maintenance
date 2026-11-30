@@ -74,6 +74,14 @@ class M4HomeUiTest(TestCase):
         self.assertNotIn('jquery', base.lower())
         self.assertNotIn('@popperjs/core', base)
 
+    def test_booking_list_bootstrap5_renames(self):
+        tpl = (BASE_DIR / 'bookings' / 'templates' / 'bookings' / 'booking_list.html').read_text(
+            encoding='utf-8')
+        self.assertIn('table-dark', tpl)
+        self.assertIn('text-md-start', tpl)
+        self.assertNotIn('thead-dark', tpl)
+        self.assertNotIn('text-md-left', tpl)
+
     # ---- Perfective home: no empty non-existent description; responsive ----
     def test_home_template_no_missing_description_and_responsive(self):
         tpl = (BASE_DIR / 'website' / 'templates' / 'website' / 'home.html').read_text(
