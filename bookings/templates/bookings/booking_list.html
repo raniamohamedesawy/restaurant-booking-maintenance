@@ -2,7 +2,7 @@
 
 {% block content %}
 <div class="container mt-5">
-  <h2 class="text-center text-md-left mb-4">
+  <h2 class="text-center text-md-start mb-4">
     Welcome, {{ user.first_name|default:user.username }} — Your Bookings
   </h2>
 
@@ -14,7 +14,7 @@
   {% if bookings %}
     <div class="table-responsive">
       <table class="table table-striped table-hover">
-        <thead class="thead-dark">
+        <thead class="table-dark">
           <tr>
             <th>Date and Time</th>
             <th>Table Number</th>
