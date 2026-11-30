@@ -1,0 +1,11 @@
+Creating test database for alias 'default'...
+Found 28 test(s).
+System check identified no issues (0 silenced).
+...........C:\Projects\restaurant_booking-main\restaurant_booking-main\.venv\Lib\site-packages\django\db\models\fields\__init__.py:1595: RuntimeWarning: DateTimeField Booking.booking_datetime received a naive datetime (2030-01-01 19:00:00) while time zone support is active.
+  warnings.warn(
+.................
+----------------------------------------------------------------------
+Ran 28 tests in 3.917s
+
+OK
+Destroying test database for alias 'default'...

@@ -1,0 +1,2 @@
+
+0 static files copied to 'C:\Projects\restaurant_booking-main\restaurant_booking-main\staticfiles', 210 unmodified, 574 post-processed.

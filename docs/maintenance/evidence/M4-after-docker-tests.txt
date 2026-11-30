@@ -1,0 +1,13 @@
+ Container restaurant_booking-main-web-run-da602a5006c0 Creating 
+ Container restaurant_booking-main-web-run-da602a5006c0 Created 
+Found 28 test(s).
+Creating test database for alias 'default'...
+System check identified no issues (0 silenced).
+.........../usr/local/lib/python3.10/site-packages/django/db/models/fields/__init__.py:1595: RuntimeWarning: DateTimeField Booking.booking_datetime received a naive datetime (2030-01-01 19:00:00) while time zone support is active.
+  warnings.warn(
+.................
+----------------------------------------------------------------------
+Ran 28 tests in 13.161s
+
+OK
+Destroying test database for alias 'default'...
