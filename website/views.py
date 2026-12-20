@@ -28,10 +28,10 @@ def about_us(request):
     team_members = WebsiteImage.objects.filter(category='team_member')
     gallery_images = WebsiteImage.objects.filter(category='gallery')
 
-    # Debugging output
-    print(f"History Image: {history_image}")
-    print(f"Team Members: {team_members}")
-    print(f"Gallery Images: {gallery_images}")
+    # Debugging output (safe for non-UTF-8 terminals)
+    print(f"History Image: {history_image.id if history_image else None}")
+    print(f"Team Members count: {team_members.count()}")
+    print(f"Gallery Images count: {gallery_images.count()}")
 
     context = {
         'history_image': history_image,

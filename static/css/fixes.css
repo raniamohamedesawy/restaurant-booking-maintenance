@@ -1,3 +1,20 @@
+/* M4 Perfective: Active navigation state */
+.nav-link.active {
+    color: #e09f3e !important;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+/* M4 Perfective: Back to top button */
+#back-to-top {
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+#back-to-top:hover {
+    background-color: #cf8d36 !important;
+    color: #212529 !important;
+    transform: translateY(-2px);
+}
+
 /* ==== Mobile overflow & alignment fixes ==== */
 
 /* Stop any accidental sideways scrolling */

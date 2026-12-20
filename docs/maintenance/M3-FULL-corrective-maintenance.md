@@ -2,7 +2,7 @@
 
 **Project:** Software Maintenance — Restaurant Booking App · **Solo contributor:** Rania Mohamed Esawy · **System:** restaurant booking · **Due:** end of Week 6 · **Goal:** *Fix documented defects without breaking existing behavior.* · **Date:** 2026-11-30 · **Branch:** `m3-corrective` · AI-assisted, **evidence-verified**, nothing claimed done without running it.
 
-**App changes in MS3** (corrective only; nothing else broken): **DEF-01** test fix; **DEF-02** `number_of_guests ≥ 1` + DB CHECK + migration `0004`; **DEF-03** cancel `POST`+CSRF + confirmation + `@login_required` + own-only. **DEF-13** Docker build now runs `collectstatic` (commit `b3238b9`). Automated tests use a test DB. The app was later run in Docker for manual checks, which created and cancelled bookings; `docker compose up` runs `migrate`. `TESTING (1).md` **untouched**; no secrets; `[M3][DEF-xx]`; setup separate.
+**App changes in MS3** (corrective only; nothing else broken): **DEF-01** test fix; **DEF-02** `number_of_guests ≥ 1` + DB CHECK + migration `0004`; **DEF-03** cancel `POST`+CSRF + confirmation + `@login_required` + own-only; **DEF-04** max 180-day booking horizon; **DEF-05** block edit on cancelled + hide actions; **DEF-06** table availability + capacity protection; **DEF-07** `table` OneToOne→ForeignKey + auto-assign + migration `0005`. **DEF-15** block Edit/Cancel on cancelled bookings (perfective/corrective). **DEF-16** Waiting List feature (adaptive): `WaitingList` model + join/leave views + seat-freed transfer + admin + 13 tests. **DEF-13** Docker build now runs `collectstatic` (commit `b3238b9`). Automated tests use a test DB. The app was later run in Docker for manual checks, which created and cancelled bookings; `docker compose up` runs `migrate`. `TESTING (1).md` **untouched**; no secrets; `[M3][DEF-xx]`; setup separate.
 
 ## Milestone 3 requirements (verbatim) & status
 
@@ -25,14 +25,20 @@
 | `manage.py test bookings.tests.test_forms` | DEF-01 FAIL | OK |
 | `BookingForm number_of_guests=0` | **VALID** | **invalid** (`MinValueValidator(1)` + `clean` + DB CHECK; `-1` already invalid; no capacity → DEF-06/07 MS5) |
 | `GET /bookings/cancel/<pk>/` | **cancels** (no POST/CSRF) | **no cancel; confirmation page**; **POST+CSRF cancels**; `@login_required`+own-only 404 kept |
-| `booking_date=2099` (not in MS3 fix set) | VALID | unchanged (**DEF-04**, optional MS3+) |
+| `booking_date=2099` (far future) | VALID | **invalid** — max 180 days enforced (**DEF-04**) |
+| `UPDATE cancelled booking` | resets to `pending` | **blocked** with error; status stays `cancelled` (**DEF-05**) |
+| `Same table + same time` | **double-booked** | **rejected** — no table available error (**DEF-06**) |
+| `Guests > table capacity` | **accepted** | **rejected** — table must have sufficient capacity (**DEF-06**) |
+| `Booking.table` | `OneToOne`, never assigned → `N/A` | `ForeignKey`, auto-assigned available table (**DEF-07**) |
+| Cancelled booking Edit/Cancel | shown and editable | **hidden; Edit blocked** (**DEF-15**) |
+| No table available → error | N/A | **Waiting List** join + FIFO seat transfer on cancellation (**DEF-16**) |
 
 **Docker (Python 3.10):** baseline had DEF-13 (`failures=1, errors=2`, no `collectstatic`). After commit `b3238b9`, `python manage.py test` in Docker: **Ran 19 tests, OK** (`docs/maintenance/evidence/M3-after-docker-tests.txt`). A clean-clone build was not verified. **DEF-04/DEF-05/DEF-06/DEF-07/DEF-11 not claimed.**
 
 ---
 
 ## Full regression + verification (actually run)
-- `python manage.py test` → **Ran 19 tests — OK.** `python manage.py test bookings` → OK. `python manage.py test bookings.tests.test_forms` → OK. `python manage.py test bookings.tests.test_views` → 7 OK. `manage.py makemigrations --check --dry-run bookings` → **no changes**. 
+- `python manage.py test` → **Ran 41 tests — OK** (28 baseline + 13 new waiting list tests). `python manage.py test bookings` → OK. `python manage.py test bookings.tests.test_forms` → OK. `python manage.py test bookings.tests.test_views` → 7 OK. `python manage.py test bookings.tests.test_waiting_list` → 13 OK. `manage.py makemigrations --check --dry-run bookings` → **no changes**. 
 - **Evidence files** (in `docs/maintenance/evidence/` unless a path is shown): `M3-before-all-tests.txt`, `M3-after-all-tests.txt`, `M3-after-docker-tests.txt`, `M3-DEF-01-{before,after}`, `M3-DEF-02-{before,after,regression-bookings}`, `M3-DEF-03-{before,after}`; labeled screenshots in `M3-Evidence-Report.pdf`.
 - **Data pre-check:** count of bookings with `number_of_guests < 1` in `db.sqlite3` returned **0**.
 

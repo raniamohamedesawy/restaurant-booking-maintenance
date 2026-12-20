@@ -14,7 +14,7 @@
       <h1 class="mb-3">{{ post.title }}</h1>
 
       {% if post.image %}
-        <img src="{{ post.image.image_url }}" class="img-fluid d-block w-100 mb-4" alt="{{ post.title }}">
+        <img src="{{ post.image.image_url }}" class="img-fluid d-block w-100 mb-4" alt="{{ post.title }}" loading="lazy" decoding="async">
       {% endif %}
 
       <div>
