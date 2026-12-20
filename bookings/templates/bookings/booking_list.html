@@ -31,12 +31,16 @@
               <td>{{ booking.number_of_guests }}</td>
               <td>{{ booking.status }}</td>
               <td>
-                <a href="{% url 'update_booking' booking.pk %}" class="btn btn-warning btn-sm">Edit</a>
-                {# DEF-03 (M3): POST + CSRF instead of GET link. GET shows a confirmation page. #}
-                <form method="post" action="{% url 'cancel_booking' booking.pk %}" class="d-inline">
-                  {% csrf_token %}
-                  <button type="submit" class="btn btn-danger btn-sm">Cancel</button>
-                </form>
+                {% if booking.status != 'cancelled' %}
+                  <a href="{% url 'update_booking' booking.pk %}" class="btn btn-warning btn-sm">Edit</a>
+                  {# DEF-03 (M3): POST + CSRF instead of GET link. GET shows a confirmation page. #}
+                  <form method="post" action="{% url 'cancel_booking' booking.pk %}" class="d-inline">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger btn-sm">Cancel</button>
+                  </form>
+                {% else %}
+                  <span class="text-muted">Cancelled</span>
+                {% endif %}
               </td>
             </tr>
           {% endfor %}

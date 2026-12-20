@@ -14,7 +14,7 @@
         {% for member in team_members %}
         <div class="col-md-4 mb-4">
             <div class="card h-100">
-                <img src="{{ member.image_url }}" class="card-img-top" alt="{{ member.name }}">
+                <img src="{{ member.image_url }}" class="card-img-top" alt="{{ member.name }}" loading="lazy" decoding="async">
                 <div class="card-body">
                     <h3 class="card-title">{{ member.name }}</h3>
                 </div>
@@ -31,7 +31,7 @@
             {% for image in gallery_images %}
             <div class="col-md-4 mb-4">
                 <div class="gallery-item">
-                    <img src="{{ image.image_url }}" class="img-fluid" alt="{{ image.name }}">
+                    <img src="{{ image.image_url }}" class="img-fluid" alt="{{ image.name }}" loading="lazy" decoding="async">
                 </div>
             </div>
             {% endfor %}

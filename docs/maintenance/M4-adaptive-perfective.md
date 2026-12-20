@@ -66,7 +66,14 @@ Evidence: `docs/maintenance/evidence/M4-*`.
 
 ---
 
-## (c) Documented user need + rationale + impact (both changes)
+## (c) Perfective & Adaptive defects in MS4 — summary table
+
+| ID | Type | Description | Severity | Status | Linked commits | Files affected |
+|----|------|-------------|----------|--------|----------------|----------------|
+| **M4-AD-01** | Adaptive | Bootstrap 4.5.2 → 5.3.3 + CSS reconciliation (`--color-*`, remove jQuery, BS5 class renames) | medium | ✅ fixed/verified | `[M4][ADAPTIVE-BOOTSTRAP5]`, `[M4][ADAPTIVE-CSS]` | `base.html`, `style.css`, `fixes.css`, `home.html`, `booking_list.html` |
+| **M4-PF-01** | Perfective | Home UI quality: hero, empty-state, responsive, contrast, card-text | low/medium | ✅ fixed/verified | `[M4][PERFECTIVE-HOME-UI]` | `home.html`, `style.css` |
+
+**Documented user need + rationale + impact (both changes)**
 Each change lists **documented user need** (feature inventory + Known Issues `M1-baseline.md`/README, `MAINTENANCE_LOG.md` DEFs incl **DEF-13** + **MS4-prep adaptive/perfective candidates** + MS2 impact + **`0 website images`** + screenshots in `documentation/readme_images` + no `dish.description` + `WebsiteImage` + contrast) + **short rationale + impact summary.**
 
 ## (d) Tests + regression + smoke (nothing broken; no regression MS1–MS3)
@@ -92,6 +99,10 @@ Each change lists **documented user need** (feature inventory + Known Issues `M1
 
 ## Scope boundaries (not MS4)
 No schema/migration; no `WebsiteImage.description`; no `featured_dishes`→`MenuPost`; no WaitingList DEF-16/MS5; no DEF-06/07; no DEF-05 corrective; no DEF-09; no DEF-10 `menus` fix; no `main.css` loading; no unverified-contrast-only; no Python/Django major runtime upgrade in MS4-core; no `TESTING (1).md`. MS5/MS6 not part of MS4.
+
+**Perfective/Adaptive defects NOT in MS4 scope (deferred):**
+- **DEF-15** (perfective/corrective, low): Cancelled booking still shows Cancel/Edit actions — deferred to corrective maintenance.
+- **DEF-16** (adaptive, high): Waiting List feature — deferred to MS5 (depends on DEF-06/DEF-07 corrective foundation).
 
 ## Honesty notes
 - **No rendered-UI verification** (no browser screenshot taken; **model isn't shown images**); structural + test + collectstatic + Docker evidence; **screenshots for you**; no pixel/WCAG claim.

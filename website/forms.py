@@ -3,6 +3,9 @@ from bookings.models import Booking
 from django.utils import timezone
 from datetime import datetime, timedelta, time
 
+# Maximum days in advance a booking can be made
+MAX_BOOKING_DAYS = 180
+
 def generate_time_choices(start=time(12, 0), end=time(22, 0), interval=30):
     current = datetime.combine(datetime.today(), start)
     end_dt = datetime.combine(datetime.today(), end)
@@ -65,6 +68,14 @@ class BookingForm(forms.ModelForm):
                 # Compare aware vs aware
                 if booking_datetime < timezone.now():
                     self.add_error('booking_date', "Booking must be in the future.")
+
+                # DEF-04: Upper bound on booking date
+                max_booking_datetime = timezone.now() + timedelta(days=MAX_BOOKING_DAYS)
+                if booking_datetime > max_booking_datetime:
+                    self.add_error(
+                        'booking_date',
+                        f"Booking cannot be more than {MAX_BOOKING_DAYS} days in advance."
+                    )
 
                 # Store the normalized, aware datetime for saving/usage
                 cleaned_data['booking_datetime'] = booking_datetime
