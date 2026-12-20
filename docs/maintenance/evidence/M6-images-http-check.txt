@@ -1,0 +1,28 @@
+﻿Image availability check - 2026-12-21 01:50:54
+MS6 = m6-final-qa @ http://localhost:8000 | Baseline = m1-baseline @ http://localhost:8001
+
+IMAGE_URL                                                           MS6 BASELINE
+/static/website/images/about/about-history-kitchen-bw.jpg           200      404
+/static/website/images/about/team-head-chef.jpg                     200      404
+/static/website/images/about/team-pastry-chef.jpg                   200      404
+/static/website/images/about/team-sous-chef.jpg                     200      404
+/static/website/images/booking/booking-bg-blurred.jpg               200      404
+/static/website/images/gallery/gallery-01-sharing-dishes.jpg        200      404
+/static/website/images/gallery/gallery-02-bar-interior.jpg          200      404
+/static/website/images/gallery/gallery-03-dining-room.jpg           200      404
+/static/website/images/gallery/gallery-04-table-flatlay.jpg         200      404
+/static/website/images/gallery/gallery-05-menu-card-table.jpg       200      404
+/static/website/images/gallery/gallery-06-chef-plating.jpg          200      404
+/static/website/images/gallery/gallery-07-open-kitchen.jpg          200      404
+/static/website/images/gallery/gallery-08-appetizer-buffet.jpg      200      404
+/static/website/images/gallery/gallery-09-french-toast.jpg          200      404
+/static/website/images/hero/hero-home-restaurant-interior.jpg       200      404
+/static/website/images/menu/menu-beef-burger.jpg                    200      404
+/static/website/images/menu/menu-caesar-salad.jpg                   200      404
+/static/website/images/menu/menu-grilled-salmon.jpg                 200      404
+/static/website/images/menu/menu-margherita-pizza.jpg               200      404
+/static/website/images/menu/menu-pasta-carbonara.jpg                200      404
+/static/website/images/menu/menu-tiramisu.jpg                       200      404
+
+MS6      : 21 OK / 0 failed / 21 total
+BASELINE : 0 OK / 21 failed / 21 total
