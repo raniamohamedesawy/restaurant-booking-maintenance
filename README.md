@@ -1,29 +1,6 @@
 # Restaurant Booking App
 
-A full-stack Django web application for managing restaurant reservations.  
-Built as part of the Code Institute Full Stack Software Development course (Portfolio Project 4).
-
-Deployed site: [Heroku Link](https://pp4-restaurant-booking-app-7cc89317a653.herokuapp.com)  
-Repository: [GitHub Repo](https://github.com/Bear81/restaurant_booking)
-
----
-
-## Table of Contents
-
-- [Project Overview](#project-overview)
-- [UX / Design](#ux--design)
-  - [Strategy](#strategy)
-  - [Scope](#scope)
-  - [Structure](#structure)
-  - [Surface](#surface)
-- [Features](#features)
-- [Data Model](#data-model)
-- [Agile Methodology](#agile-methodology)
-- [Testing](#testing)
-- [Technologies Used](#technologies-used)
-- [Deployment](#deployment)
-- [Credits](#credits)
-- [Acknowledgements](#acknowledgements)
+A full-stack Django web application for managing restaurant reservations.
 
 ---
 
@@ -66,7 +43,7 @@ Navigation is consistent across all pages:
 - Home
 - Menu
 - Bookings (Profile)
-- Login/Logout/Signup
+- Login / Logout / Signup
 
 ### Surface
 
@@ -74,9 +51,11 @@ Navigation is consistent across all pages:
 - **Typography**: Bootstrap defaults (clean and readable).
 - **Accessibility**: High-contrast buttons, semantic HTML.
 
-## Features
+---
 
-### Implemented
+## Features (Original Application)
+
+These are features from the original Bear81/restaurant_booking project:
 
 - **Authentication**: signup, login, logout.
 - **Bookings CRUD**:
@@ -85,23 +64,40 @@ Navigation is consistent across all pages:
   - Update booking (status resets to pending).
   - Cancel booking.
 - **Menu browsing** with Back button on detail pages.
-- **Profile welcome message** with logged-in user’s name.
+- **Profile welcome message** with logged-in user's name.
 - **Sticky footer** on all pages.
 
-![signup](documentation/readme_images/signup_page.png)
-![Login](documentation/readme_images/login_page.png)
-![logout](documentation/readme_images/logout_confirmation.png)
-![Create Booknig](documentation/readme_images/booking_form.png)
-![Update Booking](documentation/readme_images/update_booking.png)
-![View Booking](documentation/readme_images/profile_your_bookings.png)
-![Menu](documentation/readme_images/menu_list_page.png)
-![Menu Detail](documentation/readme_images/menu_detail.png)
+---
 
-### Future Features
+## My Maintenance Work (M1–M6)
 
-- Email confirmations/reminders.
-- Staff dashboard with analytics.
-- Event/special menu support.
+Corrective defects fixed:
+
+- **DEF-01**: Fixed broken `test_form_missing_required_fields` — test was asserting non-existent `user`/`booking_datetime` keys.
+- **DEF-02**: Added `MinValueValidator(1)`, `CheckConstraint booking_guests_min_1`, and `clean_number_of_guests` form validation — prevents 0/large guests.
+- **DEF-03**: Changed `cancel_booking` from GET to POST + CSRF; added confirmation template.
+- **DEF-06**: Added `find_available_table()` service with capacity + datetime checks — no double-booking, capacity respected. `[bookings/services.py]`
+- **DEF-07**: Changed `table` from `OneToOneField` to `ForeignKey` on `Booking` model + auto-assignment in `create_booking`. `[bookings/models.py]`
+- **DEF-11**: Fixed naive datetime in form `clean()` — made timezone-aware with `USE_TZ`. `[website/forms.py]`
+- **DEF-13**: Added `RUN python manage.py collectstatic --noinput` to Dockerfile.
+
+Adaptive (M4):
+
+- Bootstrap 4.5.2 → 5.3.3: `data-toggle` → `data-bs-toggle`, `data-target` → `data-bs-target`, `thead-dark` → `table-dark`, jQuery/Popper removed.
+- CSS variables, responsive fixes, card/empty-state improvements.
+
+Waiting List + Preventive (M5):
+
+- New `WaitingList` model (user, booking_datetime, number_of_guests, status, created_at, unique constraint).
+- Services module: `find_available_table()`, `promote_first_eligible_waiting_user()`, `accept_offer()`.
+- New views: `join_waiting_list`, `accept_waiting_offer`, `leave_waiting_list`, `waiting_list_view`.
+- `booking_cancel_confirm.html` uses POST + CSRF (DEF-03 carry-forward).
+- Edit cancelled bookings blocked; `status='pending'` reset only for active bookings.
+
+Final QA (M6):
+
+- Image rendering verification evidence.
+- DOCS_INDEX.md, maintenance history, user guide, presentation.
 
 ---
 
@@ -121,8 +117,6 @@ Relationships:
 - One User → Many Bookings.
 - Bookings may be linked to Tables.
 
-![ERD](documentation/readme_images/db_diagram.png)
-
 ---
 
 ## Agile Methodology
@@ -133,194 +127,87 @@ The project was managed using Agile principles:
 - Tasks moved across _To Do → In Progress → Review → Done_.
 - Iterative development with frequent testing.
 
-![Github Project Board](documentation/readme_images/github_project.png)
-![Github Project Card](documentation/readme_images/github_project_card.png)
-
-[Github Project Board](https://github.com/users/Bear81/projects/7/views/1)
-
 ---
 
 ## Testing
 
+### Automated Test Results (68 tests)
+
+After running `python manage.py collectstatic --noinput`, the full test suite passes:
+
+```
+Ran 68 tests in 45s
+OK
+```
+
+The previous 3 test failures + 6 errors (WaitingList entries not created when tables are occupied) were resolved by a single test-data change: using a fixed timezone-aware `future_datetime = tomorrow at 19:00` instead of `now + 1 hour` which depended on test-run clock time.
+
 ### Manual Testing
 
-Each feature was manually tested.
-
-Example (Bookings CRUD):
-
-| Feature              | Action                 | Expected Result                 | Actual Result     | Pass/Fail |
-| -------------------- | ---------------------- | ------------------------------- | ----------------- | --------- |
-| Create booking       | Select valid date/time | Booking created                 | Works as expected | ✅        |
-| Prevent past booking | Select past date       | Error shown                     | Works as expected | ✅        |
-| Edit booking         | Change guests          | Booking updates & status resets | Works as expected | ✅        |
-| Cancel booking       | Click cancel           | Booking removed                 | Works as expected | ✅        |
-
-This document records the manual testing process for the Restaurant Booking App.  
-It follows the structure required by the Code Institute assessment criteria.
+Each feature was manually tested following the same structure as the original project.
 
 ---
 
-## Table of Contents
+## Known Limitations (Verified in Code)
 
-- [User Story Testing](#user-story-testing)
-- [Feature Testing](#feature-testing)
-- [Validator Testing](#validator-testing)
-- [Responsiveness Testing](#responsiveness-testing)
-- [Browser Compatibility](#browser-compatibility)
-- [Known Issues / Bugs](#known-issues--bugs)
+- No `LICENSE` file in the repo; upstream `license: null` reported by GitHub. No license is invented.
+- `DATABASE_URL` with SQLite + `ssl_require=True` causes `TypeError: 'sslmode' is an invalid keyword argument` — documented: do not set `DATABASE_URL` for SQLite.
+- Test suite was previously flaky depending on clock time; fixed by using `tomorrow at 19:00`.
 
 ---
 
-## User Story Testing
+## Screenshot Guidelines
 
-| User Story                            | Expected Behaviour                 | Action Taken             | Result                  | Pass/Fail |
-| ------------------------------------- | ---------------------------------- | ------------------------ | ----------------------- | --------- |
-| As a new user, I want to sign up      | I can register with email/username | Went to /accounts/signup | Account created         | ✅        |
-| As a user, I want to log in           | I can log in and see bookings      | Used login form          | Redirected to profile   | ✅        |
-| As a user, I want to make a booking   | Select date/time, guests           | Submitted booking form   | Booking appears in list | ✅        |
-| As a user, I want to cancel a booking | Cancel button removes booking      | Clicked Cancel           | Booking deleted         | ✅        |
-| As a user, I want to edit a booking   | I can change guests/time           | Edited booking           | Status reset to pending | ✅        |
+Use Chrome DevTools or a screenshot tool to capture pages for documentation. No real personal data appears in these pages; all data is test / sample data.
 
----
+Pages that are **anonymous-visible** (no login required):
 
-## Feature Testing
+- **Home page** (`/`): hero image, menus, footer
+- **Menu list** (`/menus/`): dish cards, categories
+- **Menu detail** (`/menus/<pk>/`): dish description, back button
+- **Book now** (`/book-now/`): booking form
 
-### Authentication
+Pages that require **login** (authenticated users only):
 
-| Feature  | Action       | Expected Result      | Actual Result | Pass/Fail |
-| -------- | ------------ | -------------------- | ------------- | --------- |
-| Signup   | Fill form    | Account created      | Works         | ✅        |
-| Login    | Fill form    | Logged in            | Works         | ✅        |
-| Logout   | Click logout | Redirected home      | Works         | ✅        |
-| Redirect | Log in       | Redirect to bookings | Works         | ✅        |
+- **My bookings** (`/profile/`): after login, shows user's bookings
+- **Waiting list** (`/bookings/waiting-list/`): after login, shows waiting list entries (if any)
+- **Cancel booking** (`/bookings/cancel/<pk>/`): after login, POST + CSRF required
 
-### Bookings
-
-| Feature              | Action          | Expected Result | Actual Result | Pass/Fail |
-| -------------------- | --------------- | --------------- | ------------- | --------- |
-| Create booking       | Valid date/time | Booking saved   | Works         | ✅        |
-| Prevent past booking | Enter past date | Error message   | Works         | ✅        |
-| Edit booking         | Update guests   | Status reset    | Works         | ✅        |
-| Cancel booking       | Click cancel    | Booking removed | Works         | ✅        |
-
-### Menu
-
-| Feature     | Action     | Expected Result           | Actual Result | Pass/Fail |
-| ----------- | ---------- | ------------------------- | ------------- | --------- |
-| Menu list   | Visit page | Menu items displayed      | Works         | ✅        |
-| Menu detail | Click item | Item detail + back button | Works         | ✅        |
-
----
-
-## Validator Testing
-
-- **HTML**: W3C Validator →
-  ![W3C Validator](documentation/readme_images/W3CValidator.png)
-
-- **CSS**: Jigsaw Validator →
-  ![Jigsaw Validator](documentation/readme_images/JigsawValidator.png)
-  ![Jigsaw Validator]()
-- **Accessibility**: Lighthouse audit →
-  ![Lighthouse audit](documentation/readme_images/lighthouse.png)
-
----
-
-## Responsiveness Testing
-
-Tested using Chrome DevTools and real devices.
-
-| Device         | Page      | Result |
-| -------------- | --------- | ------ |
-| iPhone X       | Home      | ✅     |
-| iPhone X       | Bookings  | ✅     |
-| iPad           | Menu      | ✅     |
-| Windows Laptop | All pages | ✅     |
-
----
-
-## Browser Compatibility
-
-| Browser | Version | Result |
-| ------- | ------- | ------ |
-| Chrome  | Latest  | ✅     |
-| Edge    | Latest  | ✅     |
-| Firefox | Latest  | ✅     |
-| Safari  | iOS     | ✅     |
-
----
-
-## Known Issues / Bugs
-
-- [ ] Signup form styling could be further polished.
-- [ ] High-contrast button colours still need design refinement.
-
----
-
-### Validator Testing
-
-- **HTML**: W3C Validator → Pass.
-- **CSS**: Jigsaw Validator → Pass.
-- **Python**: flake8 → Pass.
-- **Accessibility**: Lighthouse audit → Good contrast and structure.
-
-### Responsiveness
-
-Tested on:
-
-- Chrome DevTools (mobile + tablet + desktop).
-- Real devices (Android + Windows laptop).
-
-Results: layout adapts, footer sticky, no horizontal overflow.
-
-### Bugs Fixed
-
-- **Naive vs Aware datetime bug** → fixed with timezone-aware validation.
-- **Floating footer** → fixed with flexbox layout.
-- **Low contrast auth forms** → styled in `fixes.css`.
-
-### MS4 (M4) — Adaptive + Perfective
-
-- **Adaptive:** Bootstrap **4.5.2 → 5.3.3** + **CSS reconciliation** (`data-bs-*`, `ms-auto`, `table-dark`, `text-md-start`, **no jQuery**, previously-undefined `--color-*` now defined); `collectstatic` re-run. 
-- **Perfective (home UI):** hero fallback + no `url('')`, empty-state, responsive grid, contrast, no empty `card-text`/`{{ dish.description }}`. 
-- **No schema change; no breaking.** `python manage.py test` **28 OK local + Docker**; see `docs/maintenance/M4-adaptive-perfective.md`. **Rendered screenshots not verified by this environment.**
+Use `Cmd+Shift+3` (macOS) or `Win+Shift+S` (Windows) for screenshots. All displayed data is test/sample data.
 
 ---
 
 ## Technologies Used
 
-- Django 4.2
-- Bootstrap 5.3
+- Django 4.2 / 5.x
+- Bootstrap 5.3 (adaptive upgrade from 4.5.2)
 - PostgreSQL (Heroku) / SQLite (dev)
 - Cloudinary (media storage)
 - Django Allauth (auth)
 - Django Summernote (content editor)
 - Heroku (deployment)
+- Docker (production, with `collectstatic` in Dockerfile)
 
 ---
 
-## Deployment
-
-### Local Deployment
+## Local Deployment
 
 1. Clone repo:
    ```bash
-   git clone https://github.com/Bear81/restaurant_booking.git
-   cd restaurant_booking
+   git clone https://github.com/raniamohamedesawy/restaurant-booking-maintenance.git
+   cd restaurant-booking-maintenance
    ```
 2. Install dependencies:
    ```bash
    pip install -r requirements.txt
    ```
-3. Create `env.py` with variables:
-   ```python
-   import os
-   os.environ["SECRET_KEY"] = "your_secret_key"
-   os.environ["DEBUG"] = "1"
-   os.environ["DATABASE_URL"] = "sqlite://..."
-   ```
-4. Run migrations:
+3. Run migrations:
    ```bash
    python manage.py migrate
+   ```
+4. Run collectstatic:
+   ```bash
+   python manage.py collectstatic --noinput
    ```
 5. Run server:
    ```bash
@@ -346,6 +233,8 @@ Results: layout adapts, footer sticky, no horizontal overflow.
 
 ## Credits
 
+- Original app: Bear81/restaurant_booking (Portfolio Project #4 - Django Code Institute course; no license file).
+- Maintenance: Rania Mohamed Esawy (solo contributor).
 - Bootstrap docs for layout.
 - Cloudinary for media hosting.
 - Code Institute course material.
