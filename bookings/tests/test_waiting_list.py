@@ -2,7 +2,7 @@ from django.test import TestCase, Client
 from django.urls import reverse
 from django.contrib.auth.models import User
 from bookings.models import Booking, Table, WaitingList
-from datetime import timedelta
+from datetime import datetime, time, timedelta
 from django.utils import timezone
 
 
@@ -13,12 +13,14 @@ class TestWaitingList(TestCase):
         self.table = Table.objects.create(table_number='A1', capacity=4)
         self.table_big = Table.objects.create(table_number='B1', capacity=8)
 
-        # A future datetime for testing (~1 hour from now, aligned to 30-min choices)
-        now = timezone.now()  # already timezone-aware
-        if now.minute <= 30:
-            self.future_datetime = now.replace(minute=30, second=0, microsecond=0) + timedelta(hours=1)
-        else:
-            self.future_datetime = (now + timedelta(hours=1)).replace(minute=0, second=0, microsecond=0)
+        # FIX: Use tomorrow at 19:00 (within opening hours, guaranteed valid time choice).
+        # This avoids the test being dependent on the current clock time, which could
+        # produce a future_datetime outside the 12:00–22:00 booking_time choices range.
+        tomorrow = timezone.localdate() + timedelta(days=1)
+        self.future_datetime = timezone.make_aware(
+            datetime.combine(tomorrow, time(19, 0)),
+            timezone.get_current_timezone()
+        )
 
     def _occupy_all_tables(self, booking_datetime):
         """Helper: book all tables at the given datetime so no table is available."""
