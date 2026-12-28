@@ -28,11 +28,6 @@ def about_us(request):
     team_members = WebsiteImage.objects.filter(category='team_member')
     gallery_images = WebsiteImage.objects.filter(category='gallery')
 
-    # Debugging output
-    print(f"History Image: {history_image}")
-    print(f"Team Members: {team_members}")
-    print(f"Gallery Images: {gallery_images}")
-
     context = {
         'history_image': history_image,
         'team_members': team_members,    
