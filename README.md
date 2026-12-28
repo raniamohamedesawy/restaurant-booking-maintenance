@@ -278,12 +278,18 @@ Results: layout adapts, footer sticky, no horizontal overflow.
 - **Floating footer** → fixed with flexbox layout.
 - **Low contrast auth forms** → styled in `fixes.css`.
 
+### MS4 (M4) — Adaptive + Perfective
+
+- **Adaptive:** Bootstrap **4.5.2 → 5.3.3** + **CSS reconciliation** (`data-bs-*`, `ms-auto`, `table-dark`, `text-md-start`, **no jQuery**, previously-undefined `--color-*` now defined); `collectstatic` re-run. 
+- **Perfective (home UI):** hero fallback + no `url('')`, empty-state, responsive grid, contrast, no empty `card-text`/`{{ dish.description }}`. 
+- **No schema change; no breaking.** `python manage.py test` **28 OK local + Docker**; see `docs/maintenance/M4-adaptive-perfective.md`. **Rendered screenshots not verified by this environment.**
+
 ---
 
 ## Technologies Used
 
 - Django 4.2
-- Bootstrap 4
+- Bootstrap 5.3
 - PostgreSQL (Heroku) / SQLite (dev)
 - Cloudinary (media storage)
 - Django Allauth (auth)

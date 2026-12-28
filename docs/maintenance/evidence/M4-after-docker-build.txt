@@ -1,0 +1,42 @@
+time="2026-11-30T03:50:32+02:00" level=warning msg="Docker Compose requires buildx plugin to be installed"
+ Image restaurant_booking-main-web Building 
+ Image restaurant_booking-main-web Building 
+Sending build context to Docker daemon  524.4kBSending build context to Docker daemon  1.049MBSending build context to Docker daemon  1.573MBSending build context to Docker daemon  2.098MBSending build context to Docker daemon  2.622MBSending build context to Docker daemon  3.671MBSending build context to Docker daemon  4.195MBSending build context to Docker daemon   4.72MBSending build context to Docker daemon  5.244MBSending build context to Docker daemon  5.768MBSending build context to Docker daemon  6.293MBSending build context to Docker daemon  6.817MBSending build context to Docker daemon  7.342MBSending build context to Docker daemon  7.866MBSending build context to Docker daemon   8.39MBSending build context to Docker daemon  8.915MBSending build context to Docker daemon  9.964MBSending build context to Docker daemon  10.49MBSending build context to Docker daemon  11.01MBSending build context to Docker daemon  11.54MBSending build context to Docker daemon  12.06MBSending build context to Docker daemon  12.59MBSending build context to Docker daemon  13.63MBSending build context to Docker daemon  14.68MBSending build context to Docker daemon  15.73MBSending build context to Docker daemon  16.78MBSending build context to Docker daemon  17.83MBSending build context to Docker daemon  18.88MBSending build context to Docker daemon  19.93MBSending build context to Docker daemon  20.45MBSending build context to Docker daemon   21.5MBSending build context to Docker daemon  23.07MBSending build context to Docker daemon  25.72MBSending build context to Docker daemon  28.36MBSending build context to Docker daemon  29.41MBSending build context to Docker daemon  30.46MBSending build context to Docker daemon  30.75MB
+Step 1/10 : FROM python:3.10-slim
+ ---> 6ff506466f8b
+Step 2/10 : ENV PYTHONUNBUFFERED=1
+ ---> Using cache
+ ---> bc8925d63112
+Step 3/10 : WORKDIR /app
+ ---> Using cache
+ ---> 2e278921c080
+Step 4/10 : COPY requirements.txt .
+ ---> Using cache
+ ---> 996b46e321fa
+Step 5/10 : RUN sed -i 's/^psycopg2==/psycopg2-binary==/' requirements.txt && pip install --no-cache-dir -r requirements.txt
+ ---> Using cache
+ ---> 0cad3a57f6ba
+Step 6/10 : COPY . .
+ ---> 2940759139ba
+Step 7/10 : RUN python manage.py collectstatic --noinput
+ ---> Running in 39426bbc52d4
+
+0 static files copied to '/app/staticfiles', 210 unmodified, 574 post-processed.
+ ---> Removed intermediate container 39426bbc52d4
+ ---> 8ee922ef2a93
+Step 8/10 : EXPOSE 8000
+ ---> Running in f7ed1ac6f7ca
+ ---> Removed intermediate container f7ed1ac6f7ca
+ ---> f46d3d18a267
+Step 9/10 : CMD ["sh", "-c", "python manage.py migrate && python manage.py runserver 0.0.0.0:8000"]
+ ---> Running in 28752900719f
+ ---> Removed intermediate container 28752900719f
+ ---> 8471d5fba2a7
+Step 10/10 : LABEL com.docker.compose.image.builder=classic
+ ---> Running in 25ab66449d72
+ ---> Removed intermediate container 25ab66449d72
+ ---> fd54ca5dacb7
+Successfully built fd54ca5dacb7
+Successfully tagged restaurant_booking-main-web:latest
+ Image restaurant_booking-main-web Built 
+ Image restaurant_booking-main-web Built 

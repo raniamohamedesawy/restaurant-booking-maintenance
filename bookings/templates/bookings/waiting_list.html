@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+  <h2 class="text-center mb-4">Your Waiting List</h2>
+
+  {% if entries %}
+    <div class="table-responsive">
+      <table class="table table-striped table-hover">
+        <thead class="table-dark">
+          <tr>
+            <th>Date and Time</th>
+            <th>Number of Guests</th>
+            <th>Status</th>
+            <th>Joined At</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for entry in entries %}
+            <tr>
+              <td>{{ entry.booking_datetime }}</td>
+              <td>{{ entry.number_of_guests }}</td>
+              <td>
+                <span class="badge bg-{% if entry.status == 'waiting' %}warning{% elif entry.status == 'offered' %}info{% elif entry.status == 'fulfilled' %}success{% else %}secondary{% endif %}">
+                  {{ entry.get_status_display }}
+                </span>
+              </td>
+              <td>{{ entry.created_at }}</td>
+              <td>
+                {% if entry.status == 'waiting' %}
+                  <form method="post" action="{% url 'leave_waiting_list' entry.pk %}" class="d-inline">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Are you sure you want to leave the waiting list?')">Leave</button>
+                  </form>
+                {% elif entry.status == 'offered' %}
+                  <form method="post" action="{% url 'accept_waiting_offer' entry.pk %}" class="d-inline">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-sm btn-accent" onclick="return confirm('Accept this offered seat?')">Accept Offer</button>
+                  </form>
+                  <form method="post" action="{% url 'leave_waiting_list' entry.pk %}" class="d-inline">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Decline and leave the waiting list?')">Decline</button>
+                  </form>
+                {% else %}
+                  <span class="text-muted">—</span>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="text-center py-5">
+      <h3 class="mb-3">You have no waiting list entries</h3>
+      <p class="mb-4">Join the waiting list when no table is available for your preferred time.</p>
+      <a href="{% url 'join_waiting_list' %}" class="btn btn-accent btn-lg">Join Waiting List</a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

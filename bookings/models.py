@@ -15,8 +15,8 @@ class Booking(models.Model):
 
     user = models.ForeignKey(
         User, on_delete=models.CASCADE, related_name='bookings')
-    table = models.OneToOneField(
-        'Table', on_delete=models.CASCADE, null=True, blank=True)
+    table = models.ForeignKey(
+        'Table', on_delete=models.SET_NULL, null=True, blank=True, related_name='bookings')
     booking_datetime = models.DateTimeField()
     # DEF-02 (M3): at least one guest. `PositiveIntegerField` allows 0;
     # `MinValueValidator(1)` enforces on forms/admin/`full_clean`,
@@ -44,3 +44,32 @@ class Table(models.Model):
 
     def __str__(self):
         return f"Table {self.table_number} (Capacity: {self.capacity})"
+
+
+class WaitingList(models.Model):
+    STATUS_CHOICES = [
+        ('waiting', 'Waiting'),
+        ('offered', 'Offered'),
+        ('fulfilled', 'Fulfilled'),
+        ('cancelled', 'Cancelled'),
+    ]
+
+    user = models.ForeignKey(
+        User, on_delete=models.CASCADE, related_name='waiting_list_entries')
+    booking_datetime = models.DateTimeField()
+    number_of_guests = models.PositiveIntegerField(validators=[MinValueValidator(1)])
+    status = models.CharField(
+        max_length=10, choices=STATUS_CHOICES, default='waiting')
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['created_at']
+        constraints = [
+            models.UniqueConstraint(
+                fields=['user', 'booking_datetime', 'number_of_guests'],
+                name='unique_waiting_entry_per_user_slot',
+            ),
+        ]
+
+    def __str__(self):
+        return f"WaitingList for {self.user} on {self.booking_datetime} ({self.status})"

@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Booking, Table
+from .models import Booking, Table, WaitingList
 
 # Register your models here.
 
@@ -12,5 +12,13 @@ class BookingAdmin(admin.ModelAdmin):
     ordering = ('-booking_datetime',)
 
 
+class WaitingListAdmin(admin.ModelAdmin):
+    list_display = ('user', 'booking_datetime', 'number_of_guests', 'status', 'created_at')
+    list_filter = ('status', 'booking_datetime', 'created_at')
+    search_fields = ('user__username',)
+    ordering = ('-created_at',)
+
+
 admin.site.register(Booking, BookingAdmin)
 admin.site.register(Table)
+admin.site.register(WaitingList, WaitingListAdmin)
